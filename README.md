@@ -299,4 +299,4 @@ bundle exec rspec
 
 ## License
 
-Built at Hack Europe Paris 2026.
+Built at HackEurope Paris 2026.
