@@ -8,8 +8,17 @@ module Api
       private
 
       def authenticate_token!
-        token = request.headers["Authorization"]&.remove("Bearer ")
-        @current_user = User.find_by(api_token: token) if token.present?
+        auth_header = request.headers["Authorization"].to_s
+        match = auth_header.match(/\ABearer\s+([^\s]+)\z/)
+        token = match&.[](1)
+
+        if token.present?
+          candidate = User.find_by(api_token: token)
+          if candidate&.api_token.present? &&
+             ActiveSupport::SecurityUtils.secure_compare(candidate.api_token, token)
+            @current_user = candidate
+          end
+        end
 
         unless @current_user
           render json: { error: "Unauthorized" }, status: :unauthorized
