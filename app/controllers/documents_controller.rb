@@ -152,7 +152,7 @@ class DocumentsController < ApplicationController
     redirect_to collapsed_show_path(@document), alert: e.message
   rescue => e
     Rails.logger.error("TTSService failed: #{e.message}")
-    redirect_to collapsed_show_path(@document), alert: "Speech generation failed: #{e.message}"
+    redirect_to collapsed_show_path(@document), alert: "Speech generation failed. Please try again later."
   end
 
   private
