@@ -16,7 +16,7 @@ module Api
         render json: { audio_url: result.audio_url }
       rescue => e
         Rails.logger.error("TTS API error: #{e.message}")
-        render json: { error: e.message }, status: :unprocessable_entity
+        render json: { error: "Unable to generate speech" }, status: :unprocessable_entity
       end
     end
   end
